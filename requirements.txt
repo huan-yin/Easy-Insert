@@ -1,0 +1,10 @@
+diffsynth==2.1.2
+transformers
+accelerate
+peft
+safetensors
+sentencepiece
+torchvision
+Pillow
+numpy
+gradio==6.24.0
