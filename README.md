@@ -1,5 +1,10 @@
 # Easy-Insert
 
+[![Hugging Face](https://img.shields.io/badge/%F0%9F%A4%97%20Online_Demo-Easy--Insert-yellow)](https://huggingface.co/spaces/LiXiY/Easy-Insert)&#160;
+[![Hugging Face](https://img.shields.io/badge/%F0%9F%A4%97%20Diffusers_LoRA-Easy--Insert-yellow)](https://huggingface.co/LiXiY/Easy-Insert)&#160;
+[![ModelScope Space](https://img.shields.io/badge/🤖%20Online_Demo-Easy--Insert-624aff)](https://www.modelscope.cn/studios/HuanJue/Easy-Insert)&#160;
+[![ModelScope Model](https://img.shields.io/badge/🤖%20Diffsynth_LoRA-Easy--Insert-624aff)](https://www.modelscope.cn/models/HuanJue/Easy-Insert)&#160;
+
 Easy-Insert is a LoRA model for [FLUX.2-klein-base-4B](https://huggingface.co/black-forest-labs/FLUX.2-klein-base-4B) that performs **reference-based object insertion**: given a background image with a masked region and a reference image highlighting an object, the model inserts the object into the masked region while preserving the background, lighting, and surrounding elements for a seamless, natural result.
 
 - 🤗 Model weights: [HuanJue/Easy-Insert](https://huggingface.co/HuanJue/Easy-Insert)
@@ -59,6 +64,19 @@ The script downloads the base model and LoRA from Hugging Face automatically, th
    > Replace the white mask of image1 with the content in image2. Preserving the background, lighting, and surrounding elements, maintain a seamless and natural result.
 
 4. Pastes the generation back into the original full-resolution background.
+
+### Diffusers inference
+
+[inference_diffusers.py](inference_diffusers.py) is an alternative to `inference.py` built on [🧨 Diffusers](https://github.com/huggingface/diffusers) instead of DiffSynth. It uses the [LiXiY/Easy-Insert](https://huggingface.co/LiXiY/Easy-Insert) Diffusers-format LoRA with `Flux2KleinPipeline`:
+
+```bash
+python inference_diffusers.py
+```
+
+The preprocessing, fixed prompt, and output are identical to `inference.py`; only the backend differs:
+
+- Loads the base model with `Flux2KleinPipeline.from_pretrained` and applies the LoRA via `pipe.load_lora_weights`.
+- Exposes `seed`, `num_inference_steps`, and `guidance_scale` as plain configuration variables at the top of the script.
 
 ### Low VRAM inference (8 GB)
 
